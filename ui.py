@@ -13,13 +13,16 @@ st.set_page_config(
     layout="centered",
 )
 
-# ========== HIDE STREAMLIT DEFAULT UI ==========
 hide_streamlit_style = """
     <style>
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
-    .stDecoration {display: none;}
+
+    /* Remove the white space where the header was */
+    .block-container {
+        padding-top: 1rem;
+    }
     </style>
 """
 st.markdown(hide_streamlit_style, unsafe_allow_html=True)
