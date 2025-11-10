@@ -13,6 +13,17 @@ st.set_page_config(
     layout="centered",
 )
 
+# ========== HIDE STREAMLIT DEFAULT UI ==========
+hide_streamlit_style = """
+    <style>
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    header {visibility: hidden;}
+    .stDecoration {display: none;}
+    </style>
+"""
+st.markdown(hide_streamlit_style, unsafe_allow_html=True)
+
 # ========== HEADER ==========
 st.markdown(
     """
@@ -72,9 +83,9 @@ if submitted:
             probability = result["probability"]
 
             if prediction == "Employee Will Leave":
-                st.error(f"🔴Prediction: {prediction} | Probability: {probability}")
+                st.error(f"Prediction: {prediction} | Probability: {probability}")
             else:
-                st.success(f"🟢Prediction: {prediction} | Probability: {probability}")
+                st.success(f"Prediction: {prediction} | Probability: {probability}")
 
         else:
             st.warning("Prediction failed. Please try again.")
